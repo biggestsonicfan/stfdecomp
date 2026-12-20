@@ -22,8 +22,23 @@ def extract_rom_data():
         else:
             print('ERROR: Romset or checksum failure: Cannot proceed!')
 
+def open_romset(romset, file_name):
+    '''
+    Open the zip that holds a file: its own romset, or else any other one. In a merged set,
+    sfight.zip has the files of schamp.zip as well.
+    '''
+    paths = [os.path.join(rom_data_path, f'{romset}.zip')]
+    paths += sorted(str(p) for p in pathlib.Path(rom_data_path).glob('*.zip') if str(p) != paths[0])
+    for path in paths:
+        if os.path.exists(path):
+            romset_zip = zipfile.ZipFile(path)
+            if file_name in romset_zip.namelist():
+                return romset_zip
+            romset_zip.close()
+    raise FileNotFoundError(f'{file_name} is neither in {romset}.zip nor in another zip in the rom folder')
+
 def checksum_check(rom_info, rom_data_path):
-    #First, make sure we have all romsets
+    # make sure i have all romsets
     romset_list = []
     for rom_file in rom_info.keys():
         for file_info in rom_info[rom_file]:
@@ -32,17 +47,21 @@ def checksum_check(rom_info, rom_data_path):
                     romset_list.append(file_info[file_name]['romset'])
     for romset in romset_list:
         if os.path.exists(os.path.join(rom_data_path, f'{romset}.zip')) == False:
-            print(f'Romset: {romset} not found!')
-            return False
+            print(f'Romset: {romset} not found! Looking for its files in the others.')
         else:
             print(f'Romset: {romset} found!')
-    #Okay, all romsets are found. Now we need to verify checksums.
+    #all romsets are found. verify checksums.
     for rom_file in rom_info.keys():
         for file_info in rom_info[rom_file]:
             for file_name in file_info.keys():
                 json_checksum = file_info[file_name]['checksum']
                 romset = file_info[file_name]['romset']
-                with zipfile.ZipFile(os.path.join(rom_data_path, f'{romset}.zip')) as romset_zip:
+                try:
+                    romset_zip = open_romset(romset, file_name)
+                except FileNotFoundError as e:
+                    print(e)
+                    return False
+                with romset_zip:
                     zip_checksum = hex(romset_zip.getinfo(file_name).CRC)
                     if str(f'0x{json_checksum}') == zip_checksum:
                         print(f'Checksum correct for file: {file_name}')
@@ -54,9 +73,9 @@ def checksum_check(rom_info, rom_data_path):
 def interleave_roms(rom1, rom2):
     rom_data_path = os.path.join(sys.path[0],'..', 'rom')
     rom1_filename = list(rom1.keys())[0]
-    rom1_zip = zipfile.ZipFile(os.path.join(rom_data_path, f'{rom1[rom1_filename]['romset']}.zip'))
+    rom1_zip = open_romset(rom1[rom1_filename]['romset'], rom1_filename)
     rom2_filename = list(rom2.keys())[0]
-    rom2_zip = zipfile.ZipFile(os.path.join(rom_data_path, f'{rom1[rom1_filename]['romset']}.zip'))
+    rom2_zip = open_romset(rom2[rom2_filename]['romset'], rom2_filename)
     combined = BytesIO()
     with rom1_zip.open(rom1_filename, 'r') as rom1_data, rom2_zip.open(rom2_filename, 'r') as rom2_data:
         for chunk1 in iter(partial(rom1_data.read, 2), b''):
@@ -184,7 +203,7 @@ def main():
         #DSP coprocessor data extraction
         extract_cpres_data()
 
-    elif args.cpres:
+    elif args.rom:
         extract_rom_data()
     elif args.cpres:
         extract_cpres_data()

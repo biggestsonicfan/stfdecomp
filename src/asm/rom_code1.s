@@ -30355,7 +30355,8 @@ loc_1EF2C:                              # CODE XREF: sub_1E468+1E8↑j
                 bx      (g14)
 # End of function sub_1E468
 # ---------------------------------------------------------------------------
-                ld      0x1A4(g7), r15  # unreachable code
+loc_1EF48:
+                ld      0x1A4(g7), r15  # entered from code in the motion scripts (motion_code_*)
                 bbc     4, r15, loc_1EF7C
                 ld      0xA08(g7), r15
                 bbs     0xA, r15, loc_1EF84
@@ -94471,9 +94472,8 @@ loc_601C4:                              # CODE XREF: ROM:00060218↓j
                 st      g0, -4(sp)
                 lda     0x1001554, g9
                 balx    debug_disp_mes, r14
-                cmpobl  6, pfp, loc_5F358
 # ---------------------------------------------------------------------------
-                .asciz "~"
+                .asciz " 104~"
                 .short 0
 # ---------------------------------------------------------------------------
                 ld      -4(sp), g0
@@ -95324,9 +95324,8 @@ loc_61254:                              # CODE XREF: ROM:000612A8↓j
                 st      g0, -4(sp)
                 lda     0x10015D4, g9
                 balx    debug_disp_mes, r14
-                cmpobl  6, pfp, aVsGameData2 # "VS GAME DATA 2"
 # ---------------------------------------------------------------------------
-                .asciz "~"
+                .asciz " 104~"
                 .short 0
 # ---------------------------------------------------------------------------
                 ld      -4(sp), g0
@@ -126231,14 +126230,9 @@ byte_82A1C:     .byte 0xF               # DATA XREF: ROM:00082A08↑o
                 .byte 0x13
                 .long byte_82A34
                 .byte 0
-                .byte 0xDB
-                .byte 1
-                .byte 0x80
-                .byte 0x8C
-                .byte 0x18
-                .byte 0xC5
-                .byte 0xF9
-                .byte 8
+motion_code_82A2C:
+                lda     0x1DB, g0
+                b       loc_1EF48
 byte_82A34:     .byte 0x16              # DATA XREF: ROM:00082A27↑o
                 .byte 1
                 .byte 0
@@ -126262,14 +126256,9 @@ byte_82A41:     .byte 0x27              # DATA XREF: ROM:00082191↑o
                 .long byte_82A5C
                 .byte 0
                 .byte 0
-                .byte 4
-                .byte 2
-                .byte 0x80
-                .byte 0x8C
-                .byte 0xF0
-                .byte 0xC4
-                .byte 0xF9
-                .byte 8
+motion_code_82A54:
+                lda     0x204, g0
+                b       loc_1EF48
 byte_82A5C:     .byte 0x16              # DATA XREF: ROM:00082A4E↑o
                 .byte 1
                 .byte 0
@@ -126319,14 +126308,9 @@ byte_82A90:     .byte 0xF               # DATA XREF: ROM:00082A81↑o
                 .long byte_82AA4
                 .byte 0
                 .byte 0
-                .byte 0x5A
-                .byte 1
-                .byte 0x80
-                .byte 0x8C
-                .byte 0xA8
-                .byte 0xC4
-                .byte 0xF9
-                .byte 8
+motion_code_82A9C:
+                lda     0x15A, g0
+                b       loc_1EF48
 byte_82AA4:     .byte 0x16              # DATA XREF: ROM:00082A96↑o
                 .byte 1
                 .byte 0
@@ -128493,14 +128477,9 @@ byte_835DD:     .byte 0xF               # DATA XREF: ROM:000835CE↑o
                 .byte 0x13
                 .long byte_835F0
                 .byte 0
-                .byte 0xDB
-                .byte 1
-                .byte 0x80
-                .byte 0x8C
-                .byte 0x5C
-                .byte 0xB9
-                .byte 0xF9
-                .byte 8
+motion_code_835E8:
+                lda     0x1DB, g0
+                b       loc_1EF48
 byte_835F0:     .byte 0x16              # DATA XREF: ROM:000835E3↑o
                 .byte 1
                 .byte 0
@@ -128524,14 +128503,9 @@ byte_835FD:     .byte 0x27              # DATA XREF: ROM:00082C85↑o
                 .long byte_83618
                 .byte 0
                 .byte 0
-                .byte 4
-                .byte 2
-                .byte 0x80
-                .byte 0x8C
-                .byte 0x34
-                .byte 0xB9
-                .byte 0xF9
-                .byte 8
+motion_code_83610:
+                lda     0x204, g0
+                b       loc_1EF48
 byte_83618:     .byte 0x16              # DATA XREF: ROM:0008360A↑o
                 .byte 1
                 .byte 0
@@ -128587,14 +128561,9 @@ byte_8364C:     .byte 0xF               # DATA XREF: ROM:0008363D↑o
                 .byte 0
                 .byte 0
                 .byte 0
-                .byte 0x5A
-                .byte 1
-                .byte 0x80
-                .byte 0x8C
-                .byte 0xEC
-                .byte 0xB8
-                .byte 0xF9
-                .byte 8
+motion_code_83658:
+                lda     0x15A, g0
+                b       loc_1EF48
                 .byte 0x16
                 .byte 1
                 .byte 0
@@ -130322,16 +130291,29 @@ dword_83F70:    .long 0x27100000, 0x83F7A, 0x27101D0B, 0x83F8B, 0xD3051D0B
 dword_83F9C:    .long 0x3FAD2710, 0x1D0B0008, 0x1401D505, 6, 0x14271000
                 .long 0xB000840, 0x3FC50F1D, 0xC380008, 0x40001C05, 6
                 .long 0x3FD50F00, 0xA380008, 0x40001C05, 6, 0x3FF40F00
-                .long 0xE8130008, 0x83F, 0x5C801E01, 0x8F9AF64, 0x5000116
+                .long 0xE8130008, 0x83F
+motion_code_83FE0:
+                mov     0x1, g0
+                b       loc_1EF48
+                .long 0x5000116
                 .long 0x6000001, 0
-                .long 0x840140F, 0x40081300, 8, 0x5C801E14, 0x8F9AF44
+                .long 0x840140F, 0x40081300, 0x8
+motion_code_84000:
+                mov     0x14, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x6080014, 0
 dword_84014:    .long 0x403C2710, 0x1D0B0008, 0x8403C0F, 0x40301300, 8
-                .long 0x8C800204, 0x8F9AF1C, 0x5000116, 0x6000204, 0
+motion_code_84028:
+                lda     0x204, g0
+                b       loc_1EF48
+                .long 0x5000116, 0x6000204, 0
 dword_8403C:    .long 0x40842710, 0x1D0B0008, 0x840540F, 0x50C3800, 0x64001D5
                 .long 0
                 .long 0x840640F, 0x50A3800, 0x64001D5, 0
-                .long 0x840840F, 0x40781300, 8, 0x8C80015A, 0x8F9AED4
+                .long 0x840840F, 0x40781300, 0x8
+motion_code_84070:
+                lda     0x15A, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x600015A, 0
 dword_84084:    .long 0x409C2710, 0x1D0B0008, 0x8409C0F, 0x50A3900, 0x68040ED
                 .long 0
@@ -130494,14 +130476,23 @@ FANG_MOVES:     .long 0x8800010E, 0xE000842, 0x44D00002, 0x30E0008, 0x846F700
                 .long 0x14017905, 6, 0x9E271000, 0xB00084A, 0x1D5051D
                 .long 0x614, 0x27100000, 0x84AE4, 0xB60F1D0B, 0x3800084A
                 .long 0x179050C, 0x640, 0xC60F0000, 0x3800084A, 0x179050A
-                .long 0x640, 0xE40F0000, 0x1300084A, 0x84AD8, 0x8C8001D9
-                .long 0x8F9A474, 0x5000116, 0x60001D9, 0
+                .long 0x640, 0xE40F0000, 0x1300084A, 0x84AD8
+motion_code_84AD0:
+                lda     0x1D9, g0
+                b       loc_1EF48
+                .long 0x5000116, 0x60001D9, 0
                 .long 0x4B0C2710, 0x1D0B0008, 0x84B0C0F, 0x4B001300, 8
-                .long 0x8C800204, 0x8F9A44C, 0x5000116, 0x6000204, 0
+motion_code_84AF8:
+                lda     0x204, g0
+                b       loc_1EF48
+                .long 0x5000116, 0x6000204, 0
                 .long 0x4B542710, 0x1D0B0008, 0x84B240F, 0x50C3800, 0x64001D5
                 .long 0
                 .long 0x84B340F, 0x50A3800, 0x64001D5, 0
-                .long 0x84B540F, 0x4B481300, 8, 0x8C80015A, 0x8F9A404
+                .long 0x84B540F, 0x4B481300, 0x8
+motion_code_84B40:
+                lda     0x15A, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x600015A, 0
                 .long 0x4B6C2710, 0x1D0B0008, 0x84B6C0F, 0x50A3900, 0x68040ED
                 .long 0
@@ -130671,15 +130662,22 @@ KNUCKLES_MOVES: .long 0x5800010E, 0xE00084D, 0x4F990002, 0x30E0008, 0x8520D00
                 .long 0x8559027, 0xF1D0B00, 0x8555F, 0x74050C38, 0x64000
                 .long 0xF000000, 0x8556F, 0x74050A38, 0x64000, 0xF000000
                 .long 0x85590, 0x8558413, 0
-                .long 0x8C8001DB
-                .long 0x8F999C8
+motion_code_8557C:
+                lda     0x1DB, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x60001DB, 0
                 .long 0x55B82710, 0x1D0B0008, 0x855B80F, 0x55AC1300, 8
-                .long 0x8C800204, 0x8F999A0, 0x5000116, 0x6000204, 0
+motion_code_855A4:
+                lda     0x204, g0
+                b       loc_1EF48
+                .long 0x5000116, 0x6000204, 0
                 .long 0x56002710, 0x1D0B0008, 0x855D00F, 0x50C3800, 0x64001D5
                 .long 0
                 .long 0x855E00F, 0x50A3800, 0x64001D5, 0
-                .long 0x856000F, 0x55F41300, 8, 0x8C80015A, 0x8F99958
+                .long 0x856000F, 0x55F41300, 0x8
+motion_code_855EC:
+                lda     0x15A, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x600015A, 0
                 .long 0x56182710, 0x1D0B0008, 0x856180F, 0x50A3900, 0x68040ED
                 .long 0
@@ -130833,15 +130831,22 @@ METAL_SONIC_MOVES:.long 0x400010E       # DATA XREF: ROM:0001EFB8↑o
                 .long 0x85C7027, 0xF1D0B00, 0x85C3F, 0x4C050C38, 0x64001
                 .long 0xF000000, 0x85C4F, 0x4C050A38, 0x64001, 0xF000000
                 .long 0x85C70, 0x85C6413, 0
-                .long 0x5C801E01
-                .long 0x8F992E8
+motion_code_85C5C:
+                mov     0x1, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x6000001, 0
                 .long 0x5C982710, 0x1D0B0008, 0x85C980F, 0x5C8C1300, 8
-                .long 0x8C800204, 0x8F992C0, 0x5000116, 0x6000204, 0
+motion_code_85C84:
+                lda     0x204, g0
+                b       loc_1EF48
+                .long 0x5000116, 0x6000204, 0
                 .long 0x5CE02710, 0x1D0B0008, 0x85CB00F, 0x50C3800, 0x6400157
                 .long 0
                 .long 0x85CC00F, 0x50A3800, 0x6400157, 0
-                .long 0x85CE00F, 0x5CD41300, 8, 0x8C80015A, 0x8F99278
+                .long 0x85CE00F, 0x5CD41300, 0x8
+motion_code_85CCC:
+                lda     0x15A, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x600015A, 0
                 .long 0x5CF82710, 0x1D0B0008, 0x85CF80F, 0x50A3900, 0x68040ED
                 .long 0
@@ -130958,14 +130963,24 @@ EGGMAN_MOVES:   .long 0xE400010E, 0xE00085E, 0x601F0002, 0x30E0008, 0x8617400
                 .long 0x63D92710, 0x1D0B0008, 0x14015705, 6, 0x20271000
                 .long 0xB000864, 0x63F10F1D, 0xC380008, 0x40017905, 6
                 .long 0x64010F00, 0xA380008, 0x40017905, 6, 0x64200F00
-                .long 0x14130008, 0x864, 0x5C801E01, 0x8F98B38, 0x5000116
+                .long 0x14130008, 0x864
+motion_code_8640C:
+                mov     0x1, g0
+                b       loc_1EF48
+                .long 0x5000116
                 .long 0x6000001, 0
                 .long 0x64482710, 0x1D0B0008, 0x864480F, 0x643C1300, 8
-                .long 0x8C800204, 0x8F98B10, 0x5000116, 0x6000204, 0
+motion_code_86434:
+                lda     0x204, g0
+                b       loc_1EF48
+                .long 0x5000116, 0x6000204, 0
                 .long 0x64902710, 0x1D0B0008, 0x864600F, 0x50C3800, 0x6400157
                 .long 0
                 .long 0x864700F, 0x50A3800, 0x6400157, 0
-                .long 0x864900F, 0x64841300, 8, 0x8C80015A, 0x8F98AC8
+                .long 0x864900F, 0x64841300, 0x8
+motion_code_8647C:
+                lda     0x15A, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x600015A, 0
                 .long 0x64A82710, 0x1D0B0008, 0x864A80F, 0x50A3900, 0x68040ED
                 .long 0
@@ -131060,15 +131075,22 @@ EGG_BOSS_MOVES: .long 0x9400010E, 0xE000866, 0x675B0002, 0x30E0008, 0x867E900
                 .long 0x86AA027, 0xF1D0B00, 0x86A6F, 0x98050C38, 0x64001
                 .long 0xF000000, 0x86A7F, 0x98050A38, 0x64001, 0xF000000
                 .long 0x86AA0, 0x86A9413, 0
-                .long 0x5C801E01
-                .long 0x8F984B8
+motion_code_86A8C:
+                mov     0x1, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x6000001, 0
                 .long 0x6AC82710, 0x1D0B0008, 0x86AC80F, 0x6ABC1300, 8
-                .long 0x8C800204, 0x8F98490, 0x5000116, 0x6000204, 0
+motion_code_86AB4:
+                lda     0x204, g0
+                b       loc_1EF48
+                .long 0x5000116, 0x6000204, 0
                 .long 0x6B102710, 0x1D0B0008, 0x86AE00F, 0x50C3800, 0x6400157
                 .long 0
                 .long 0x86AF00F, 0x50A3800, 0x6400157, 0
-                .long 0x86B100F, 0x6B041300, 8, 0x8C80015A, 0x8F98448
+                .long 0x86B100F, 0x6B041300, 0x8
+motion_code_86AFC:
+                lda     0x15A, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x600015A, 0
                 .long 0x6B282710, 0x1D0B0008, 0x86B280F, 0x50A3900, 0x68040ED
                 .long 0
@@ -131216,14 +131238,24 @@ byte_87095:     .byte 0xF, 0xB0, 0x70   # DATA XREF: ROM:0008707C↑o
                 .long 6, 0xB2271000, 0xB000873, 0x91051D, 0x614, 0x27100000
                 .long 0x87418, 0xCA0F1D0B, 0x38000873, 0x90050C, 0x640
                 .long 0xDA0F0000, 0x38000873, 0x90050A, 0x640, 0xF80F0000
-                .long 0x13000873, 0x873EC, 0x5C801E01, 0x8F97B60, 0x5000116
+                .long 0x13000873, 0x873EC
+motion_code_873E4:
+                mov     0x1, g0
+                b       loc_1EF48
+                .long 0x5000116
                 .long 0x6000001, 0
-                .long 0x874180F, 0x740C1300, 8, 0x8C8001DA, 0x8F97B40
+                .long 0x874180F, 0x740C1300, 0x8
+motion_code_87404:
+                lda     0x1DA, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x60801DA, 0
                 .long 0x74602710, 0x1D0B0008, 0x874300F, 0x50C3800, 0x6400091
                 .long 0
                 .long 0x874400F, 0x50A3800, 0x6400091, 0
-                .long 0x874600F, 0x74541300, 8, 0x8C80015A, 0x8F97AF8
+                .long 0x874600F, 0x74541300, 0x8
+motion_code_8744C:
+                lda     0x15A, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x600015A, 0
                 .long 0x74712710, 0x1D0B0008, 0x8040ED05, 6, 0x14391000
                 .long 0x1E371539, 0x74E52710, 0x70008, 0x874980F, 0x10E0800
@@ -131385,15 +131417,22 @@ ESPIO_MOVES:    .long 0x5C00010E, 0xE000876, 0x78090002, 0x30E0008, 0x87A7700
                 .long 0x87E0427, 0xF1D0B00, 0x87DD3, 0x79050C38, 0x64001
                 .long 0xF000000, 0x87DE3, 0x79050A38, 0x64001, 0xF000000
                 .long 0x87E04, 0x87DF813, 0
-                .long 0x8C8001E2
-                .long 0x8F97154
+motion_code_87DF0:
+                lda     0x1E2, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x60001E2, 0
                 .long 0x7E2C2710, 0x1D0B0008, 0x87E2C0F, 0x7E201300, 8
-                .long 0x8C800204, 0x8F9712C, 0x5000116, 0x6000204, 0
+motion_code_87E18:
+                lda     0x204, g0
+                b       loc_1EF48
+                .long 0x5000116, 0x6000204, 0
                 .long 0x7E742710, 0x1D0B0008, 0x87E440F, 0x50C3800, 0x64001D5
                 .long 0
                 .long 0x87E540F, 0x50A3800, 0x64001D5, 0
-                .long 0x87E740F, 0x7E681300, 8, 0x8C80015A, 0x8F970E4
+                .long 0x87E740F, 0x7E681300, 0x8
+motion_code_87E60:
+                lda     0x15A, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x600015A, 0
                 .long 0x7E8C2710, 0x1D0B0008, 0x87E8C0F, 0x50A3900, 0x68040ED
                 .long 0
@@ -131542,7 +131581,11 @@ BEAN_MOVES:     .long 0x7800010E, 0xE000880, 0x82310002, 0x30E0008, 0x8848900
                 .long 0x7C00020E, 0x36000887, 0x88770, 0x80A12, 0x80A1D
                 .long 0xE805, 0
                 .long 0x95271000, 0xB000887, 0xBC27101D, 0xB000887, 0x87BC0F1D
-                .long 0xB0130008, 0x887, 0x8C800204, 0x8F9679C, 0x5000116
+                .long 0xB0130008, 0x887
+motion_code_887A8:
+                lda     0x204, g0
+                b       loc_1EF48
+                .long 0x5000116
                 .long 0x6000204, 0
                 .long 0x87CD2710, 0x1D0B0008, 0xC00D305, 6, 0xE3271000
                 .long 0xB000887, 0x87E30F1D, 0x27050008, 0x61400, 0x10000000
@@ -131550,12 +131593,18 @@ BEAN_MOVES:     .long 0x7800010E, 0xE000880, 0x82310002, 0x30E0008, 0x8848900
                 .long 0x883C2710, 0x1D0B0008, 0x8880C0F, 0x50C3800, 0x6400027
                 .long 0
                 .long 0x8881C0F, 0x50A3800, 0x6400027, 0
-                .long 0x8883C0F, 0x88301300, 8, 0x8C8001D8, 0x8F9671C
+                .long 0x8883C0F, 0x88301300, 0x8
+motion_code_88828:
+                lda     0x1D8, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x60001D8, 0
                 .long 0x88842710, 0x1D0B0008, 0x888540F, 0x50C3800, 0x64001D5
                 .long 0
                 .long 0x888640F, 0x50A3800, 0x64001D5, 0
-                .long 0x888840F, 0x88781300, 8, 0x8C80015A, 0x8F966D4
+                .long 0x888840F, 0x88781300, 0x8
+motion_code_88870:
+                lda     0x15A, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x600015A, 0
                 .long 0x889C2710, 0x1D0B0008, 0x8889C0F, 0x50A3900, 0x68040ED
                 .long 0
@@ -131650,15 +131699,22 @@ EGG_MINION_MOVES:.long 0x8800010E, 0xE00088A, 0x8B4F0002, 0x30E0008, 0x88BDD00
                 .long 0x88E9427, 0xF1D0B00, 0x88E63, 0x98050C38, 0x64001
                 .long 0xF000000, 0x88E73, 0x98050A38, 0x64001, 0xF000000
                 .long 0x88E94, 0x88E8813, 0
-                .long 0x5C801E01
-                .long 0x8F960C4
+motion_code_88E80:
+                mov     0x1, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x6000001, 0
                 .long 0x8EBC2710, 0x1D0B0008, 0x88EBC0F, 0x8EB01300, 8
-                .long 0x8C800204, 0x8F9609C, 0x5000116, 0x6000204, 0
+motion_code_88EA8:
+                lda     0x204, g0
+                b       loc_1EF48
+                .long 0x5000116, 0x6000204, 0
                 .long 0x8F042710, 0x1D0B0008, 0x88ED40F, 0x50C3800, 0x6400157
                 .long 0
                 .long 0x88EE40F, 0x50A3800, 0x6400157, 0
-                .long 0x88F040F, 0x8EF81300, 8, 0x8C80015A, 0x8F96054
+                .long 0x88F040F, 0x8EF81300, 0x8
+motion_code_88EF0:
+                lda     0x15A, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x600015A, 0
                 .long 0x8F1C2710, 0x1D0B0008, 0x88F1C0F, 0x50A3900, 0x68040ED
                 .long 0
@@ -132017,14 +132073,23 @@ dword_895C8:    .long 0x96222710, 0x1D0B0008, 0x895E027, 0x51B0900, 0x190
                 .long 0x99002710, 0x1D0B0008, 0x898D00F, 0x50C3800, 0x6400179
                 .long 0
                 .long 0x898E00F, 0x50A3800, 0x6400179, 0
-                .long 0x899000F, 0x98F41300, 8, 0x5C801E01, 0x8F95658
+                .long 0x899000F, 0x98F41300, 0x8
+motion_code_898EC:
+                mov     0x1, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x6000001, 0
                 .long 0x99282710, 0x1D0B0008, 0x899280F, 0x991C1300, 8
-                .long 0x8C800204, 0x8F95630, 0x5000116, 0x6000204, 0
+motion_code_89914:
+                lda     0x204, g0
+                b       loc_1EF48
+                .long 0x5000116, 0x6000204, 0
                 .long 0x99702710, 0x1D0B0008, 0x899400F, 0x50C3800, 0x64001D5
                 .long 0
                 .long 0x899500F, 0x50A3800, 0x64001D5, 0
-                .long 0x899700F, 0x99641300, 8, 0x8C80015A, 0x8F955E8
+                .long 0x899700F, 0x99641300, 0x8
+motion_code_8995C:
+                lda     0x15A, g0
+                b       loc_1EF48
                 .long 0x5000116, 0x600015A, 0
                 .long 0x99882710, 0x1D0B0008, 0x899880F, 0x50A3900, 0x68040ED
                 .long 0
